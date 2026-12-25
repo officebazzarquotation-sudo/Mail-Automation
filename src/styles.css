@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Matches OB Analytical Software dark-theme tokens verbatim */
+:root,
+.dark {
+  font-family: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  color-scheme: dark;
+
+  --background: #141f30;
+  --foreground: #e7eefb;
+  --page: #0e1726;
+  --card: #141f30;
+  --muted: #202d41;
+  --muted-foreground: #abbbd1;
+  --border: #2b3a50;
+  --input: #3b4c66;
+  --primary: #91adff;
+  --primary-solid: #2854d7;
+  --primary-solid-hover: #2146b8;
+  --primary-foreground: #10214a;
+  --secondary: #233650;
+  --secondary-foreground: #caddff;
+  --accent: #223551;
+  --accent-foreground: #c9dcff;
+  --popover: #162338;
+  --popover-foreground: #e7eefb;
+  --destructive: #b62c47;
+  --ring: #9ab5ff;
+  --nav: #101a2b;
+  --nav-text: #b7c5d9;
+  --nav-hover: #1b2b44;
+  --nav-active: #203b6a;
+
+  /* Semantic status badge tokens */
+  --blue-bg: #263d65;
+  --blue-text: #b8cdff;
+  --violet-bg: #392f55;
+  --violet-text: #dac7ff;
+  --green-bg: #203e39;
+  --green-text: #95e5c8;
+  --cyan-bg: #1b3c47;
+  --cyan-text: #93e0ee;
+  --amber-bg: #453722;
+  --amber-text: #ffda97;
+  --red-bg: #492832;
+  --red-text: #ffb9c5;
+  --gray-bg: #263447;
+  --gray-text: #c1cee2;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--foreground);
+    font-size: 13.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* App Shell */
+.app-shell {
+  --sidebar-width: 232px;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+.sidebar {
+  background: var(--nav);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  z-index: 30;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nav-text);
+  position: relative;
+  transition: background 120ms ease, color 120ms ease;
+}
+.nav-link:hover {
+  color: #f8faff;
+  background: var(--nav-hover);
+}
+.nav-link.active {
+  color: #f8faff;
+  background: var(--nav-active);
+  font-weight: 600;
+}
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  background: #82a4ff;
+}
+.nav-link.active svg {
+  color: #a9c2ff;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 248px;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Compact Data Tables */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.data-table thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  background: #111b2c;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #223045;
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.data-table tbody tr:hover {
+  background: #19263a;
+}
+
+/* Form controls */
+.ob-input,
+.ob-select,
+.ob-textarea {
+  width: 100%;
+  background: #0f1929;
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: 7px;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 8px 11px;
+  transition: border-color 120ms ease;
+}
+.ob-input:focus,
+.ob-select:focus,
+.ob-textarea:focus {
+  border-color: var(--ring);
+  outline: none;
+}
+.ob-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
